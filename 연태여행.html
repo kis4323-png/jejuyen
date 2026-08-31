@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🇨🇳 옌타이(연태) 3박 4일 스마트 여행 가이드북</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Standalone Mobile Reliable CSS (No external dynamic JS dependency to prevent white screen) -->
+    <style>
+        :root {
+            --bg-kakao: #FEE500;
+            --text-kakao: #191919;
+            --bg-brand: #FFFDF0;
+            --color-accent: #FF6B6B;
+            --color-orange: #FF8C00;
+            --color-blue: #2563EB;
+            --color-purple: #8B5CF6;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: #E5E7EB;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1F2937;
+            line-height: 1.5;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: var(--bg-brand);
+            position: relative;
+            padding-bottom: 90px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--bg-kakao);
+            padding: 12px 16px;
+            border-bottom: 1px solid #FDE047;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .app-header h1 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-kakao);
+            line-height: 1.2;
+        }
+        .app-header p {
+            font-size: 11px;
+            color: #374151;
+            font-weight: 500;
+        }
+        .btn-share {
+            background-color: var(--text-kakao);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid #F3F4F6;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .badge-yellow { background-color: #FEF08A; color: #854D0E; }
+        .badge-blue { background-color: #DBEAFE; color: #1E40AF; }
+        .badge-orange { background-color: #FFEDD5; color: #C2410C; }
+        .badge-green { background-color: #DCFCE7; color: #166534; }
+        .badge-purple { background-color: #F3E8FF; color: #6B21A8; }
+
+        .btn-action {
+            background-color: var(--bg-kakao);
+            color: #000000;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-blue {
+            background-color: var(--color-blue);
+            color: #ffffff;
+        }
+
+        .flow-line {
+            position: relative;
+            padding-left: 44px;
+        }
+        .flow-line::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 15px;
+            width: 3px;
+            background: linear-gradient(to bottom, #FEE500, #FF8C00);
+            z-index: 0;
+        }
+        .flow-step {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .flow-icon {
+            position: absolute;
+            left: -44px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #000;
+            color: var(--bg-kakao);
+            font-weight: 900;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid #E5E7EB;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 50;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #9CA3AF;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .nav-btn i { font-size: 18px; margin-bottom: 2px; }
+        .nav-btn.active { color: #D97706; font-weight: 800; }
+
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            z-index: 100;
+            width: 90%;
+            max-width: 320px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        #toast-container.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+        .toast-box {
+            background-color: rgba(17, 24, 39, 0.95);
+            color: #ffffff;
+            font-size: 12px;
+            padding: 12px 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(254, 229, 0, 0.4);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Toast Notification Container -->
+        <div id="toast-container">
+            <div class="toast-box">
+                <span style="color: var(--bg-kakao); font-size: 16px;">✅</span>
+                <span id="toast-message" style="font-weight: 500;">복사되었습니다!</span>
+            </div>
+        </div>
+
+        <!-- Header / Top Bar -->
+        <header class="app-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 24px;">✈️</span>
+                <div>
+                    <h1>옌타이 3박 4일 스마트 가이드</h1>
+                    <p>9.26(토) 14:45 출발 / 9.29(화) 19:20 귀국 (진에어)</p>
+                </div>
+            </div>
+            <button onclick="shareApp()" class="btn-share">
+                <i class="fa-solid fa-share-nodes"></i> 공유
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main style="padding: 16px;">
+            
+            <!-- TAB 1: HOME -->
+            <section id="tab-home" class="tab-content">
+                
+                <!-- Flight Info -->
+                <div class="card" style="background-color: #FEFCE8; border-color: #FEF08A; padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; margin-bottom: 6px;">
+                        <span>🛫 [출국] 9/26(토) 인천 14:45 ➔ 옌타이 15:15</span>
+                        <span class="badge badge-green">진에어</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; border-top: 1px solid #FEF08A; padding-top: 6px;">
+                        <span>🛬 [귀국] 9/29(화) 옌타이 19:20 ➔ 인천 21:45</span>
+                        <span class="badge badge-green">진에어</span>
+                    </div>
+                </div>
+
+                <!-- Hotel Info -->
+                <div class="card" style="background-color: #EFF6FF; border-color: #BFDBFE; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="font-size: 10px; font-weight: 800; color: #2563EB; display: block;">🏨 확정 숙소 (3박 연박)</span>
+                        <span style="font-size: 13px; font-weight: 800; color: #111827;">Starway 호텔 (완다 플라자 난홍 스트리트)</span>
+                    </div>
+                    <button onclick="openSpotModal('starway')" class="btn-action btn-blue">숙소상세</button>
+                </div>
+
+                <!-- Quick Buttons Grid -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;">
+                    <button onclick="switchTab('prep')" class="card" style="margin:0; text-align:center; padding: 12px 4px; cursor:pointer;">
+                        <div style="font-size: 22px; margin-bottom: 4px;">🧳</div>
+                        <span style="font-size: 11px; font-weight: 700; color: #374151;">준비물</span>
+                    </button>
+                    <button onclick="switchTab('itinerary')" class="card" style="margin:0; text-align:center; padding: 12px 4px; cursor:pointer;">
+                        <div style="font-size: 22px; margin-bottom: 4px;">🗓️</div>
+                        <span style="font-size: 11px; font-weight: 700; color: #374151;">일정표</span>
+                    </button>
+                    <button onclick="switchTab('map')" class="card" style="margin:0; text-align:center; padding: 12px 4px; cursor:pointer;">
+                        <div style="font-size: 22px; margin-bottom: 4px;">🗺️</div>
+                        <span style="font-size: 11px; font-weight: 700; color: #374151;">순서/주소</span>
+                    </button>
+                    <button onclick="switchTab('culture')" class="card" style="margin:0; text-align:center; padding: 12px 4px; cursor:pointer;">
+                        <div style="font-size: 22px; margin-bottom: 4px;">💡</div>
+                        <span style="font-size: 11px; font-weight: 700; color: #374151;">문화/팁</span>
+                    </button>
+                </div>
+
+                <!-- Gourmet Highlights -->
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="font-size: 15px; font-weight: 800; color: #111827;">
+                            <i class="fa-solid fa-utensils" style="color: #EA580C;"></i> 미식·카페·시장 핵심 픽 (터치 시 지도/상세)
+                        </h3>
+                        <span class="badge badge-orange">Hot Spots</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div onclick="openSpotModal('penglaichun')" style="background-color: #FFF7ED; padding: 10px; border-radius: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <span style="font-size: 24px;">🥟</span>
+                            <div style="font-size: 11px; flex: 1;">
+                                <strong style="display:block; color: #111827;">[2일차 점심] 봉래춘 (蓬莱春)</strong>
+                                <span style="color: #4B5563;">이연복 셰프 추천! 앵두 탕수육 & 원장 생맥주</span>
+                            </div>
+                            <span style="font-size: 11px; font-weight: 700; color: #EA580C;">상세보기 ›</span>
+                        </div>
+                        <div onclick="openSpotModal('yishi')" style="background-color: #FFF7ED; padding: 10px; border-radius: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <span style="font-size: 24px;">🍲</span>
+                            <div style="font-size: 11px; flex: 1;">
+                                <strong style="display:block; color: #111827;">[2일차 저녁] 이씨 거다탕 (숙소 완다점)</strong>
+                                <span style="color: #4B5563;">개불 부추 볶음밥 & 수제 해물 수제비탕</span>
+                            </div>
+                            <span style="font-size: 11px; font-weight: 700; color: #EA580C;">상세보기 ›</span>
+                        </div>
+                        <div onclick="openSpotModal('zhaoyang')" style="background-color: #EFF6FF; padding: 10px; border-radius: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <span style="font-size: 24px;">☕</span>
+                            <div style="font-size: 11px; flex: 1;">
+                                <strong style="display:block; color: #111827;">[2일차 카페] 조양가 (朝阳街) 감성 카페 거리</strong>
+                                <span style="color: #4B5563;">유럽풍 근대 거리 M Stand & 패왕차지 밀크티</span>
+                            </div>
+                            <span style="font-size: 11px; font-weight: 700; color: #2563EB;">상세보기 ›</span>
+                        </div>
+                        <div onclick="openSpotModal('zhifu')" style="background-color: #FEF2F2; padding: 10px; border-radius: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <span style="font-size: 24px;">🍢</span>
+                            <div style="font-size: 11px; flex: 1;">
+                                <strong style="display:block; color: #111827;">[2일차 야시장] 지푸 야시장 (芝罘夜市)</strong>
+                                <span style="color: #4B5563;">옌타이 최대 밤거리! 해산물 구이 & 길거리 야식</span>
+                            </div>
+                            <span style="font-size: 11px; font-weight: 700; color: #DC2626;">상세보기 ›</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TAB 2: PREPARATION -->
+            <section id="tab-prep" class="tab-content" style="display: none;">
+                <div class="card">
+                    <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">🧳 필수 여행 준비물 체크리스트</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 12px;">
+                        <label style="display: flex; gap: 10px; background-color: #F9FAFB; padding: 10px; border-radius: 12px;">
+                            <input type="checkbox" checked style="width: 18px; height: 18px;">
+                            <div>
+                                <strong style="display: block;">여권 (유효기간 6개월 이상)</strong>
+                                <span style="color: #6B7280; font-size: 11px;">2026년 12월 31일까지 최대 30일 무비자 입국 가능!</span>
+                            </div>
+                        </label>
+                        <label style="display: flex; gap: 10px; background-color: #F9FAFB; padding: 10px; border-radius: 12px;">
+                            <input type="checkbox" checked style="width: 18px; height: 18px;">
+                            <div>
+                                <strong style="display: block;">알리페이 / 위챗페이 카드 연동</strong>
+                                <span style="color: #6B7280; font-size: 11px;">현금 사용 불가 수준. 출국 전 신용카드 등록 필수</span>
+                            </div>
+                        </label>
+                        <label style="display: flex; gap: 10px; background-color: #F9FAFB; padding: 10px; border-radius: 12px;">
+                            <input type="checkbox" style="width: 18px; height: 18px;">
+                            <div>
+                                <strong style="display: block;">중국용 eSIM 또는 로밍 유심</strong>
+                                <span style="color: #6B7280; font-size: 11px;">카톡, 구글, 인스타 접속 위해 VPN 내장 eSIM 추천</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 12px;">📱 필수 설치 앱 Top 4</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px;">
+                        <div style="background-color: #FEFCE8; border: 1px solid #FEF08A; padding: 10px; border-radius: 12px;">
+                            <strong style="font-size: 13px; display: block; margin-bottom: 2px;">💳 알리페이</strong>
+                            <p style="color: #4B5563;">결제, 대중교통 QR, 디디 택시 호출 통합 앱</p>
+                        </div>
+                        <div style="background-color: #FEFCE8; border: 1px solid #FEF08A; padding: 10px; border-radius: 12px;">
+                            <strong style="font-size: 13px; display: block; margin-bottom: 2px;">🗺️ 고덕지도</strong>
+                            <p style="color: #4B5563;">중국 내 최강 지도 앱. 중문 주소 복사 후 검색</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ITINERARY FLOW -->
+            <section id="tab-itinerary" class="tab-content" style="display: none;">
+                <!-- Day Selectors -->
+                <div class="hide-scrollbar" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px;">
+                    <button onclick="filterDay(1)" id="btn-day-1" class="btn-action" style="background-color: #000; color: var(--bg-kakao); padding: 8px 14px; border-radius: 14px; white-space: nowrap;">DAY 1 (9/26 토)</button>
+                    <button onclick="filterDay(2)" id="btn-day-2" class="btn-action" style="background-color: #FFF; color: #374151; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 14px; white-space: nowrap;">DAY 2 (9/27 일)</button>
+                    <button onclick="filterDay(3)" id="btn-day-3" class="btn-action" style="background-color: #FFF; color: #374151; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 14px; white-space: nowrap;">DAY 3 (9/28 월)</button>
+                    <button onclick="filterDay(4)" id="btn-day-4" class="btn-action" style="background-color: #FFF; color: #374151; border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 14px; white-space: nowrap;">DAY 4 (9/29 화)</button>
+                </div>
+
+                <!-- Day 1 Content -->
+                <div id="day-1-content" class="day-content">
+                    <div class="flow-line">
+                        <div class="flow-step">
+                            <div class="flow-icon">01</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">15:15 현지도착</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">옌타이 펑라이 공항 도착</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">입국 수속 후 DiDi 호출하여 완다 플라자 숙소 이동 (약 45분)</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #2563EB; color: #FFF;">🏨</div>
+                            <div class="card" style="border-color: #BFDBFE;">
+                                <span class="badge badge-blue">16:30 체크인</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">Starway 호텔 (난홍 스트리트)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">짐 정리 및 가벼운 복장 전환. 완다 플라자 바로 인근</p>
+                                <button onclick="openSpotModal('starway')" class="btn-action btn-blue" style="margin-top: 8px;">숙소 위치</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🍺</div>
+                            <div class="card">
+                                <span class="badge badge-orange">18:00 저녁 (식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">소청리 '산베이 주옥 (山北酒屋)'</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">홍등 은은한 레트로 골목. 고맥(연태고량주+맥주)과 미니 요리</p>
+                                <button onclick="copyText('山北酒屋 (所城里店)')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #8B5CF6; color: #FFF;">☕</div>
+                            <div class="card">
+                                <span class="badge badge-purple">20:00 카페 & 산책</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">소청리 한옥/고풍 카페 탐방</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">정취 있는 전통 골목 산책 후 차/디저트 타임 (예: 패왕차지 霸王茶姬)</p>
+                                <button onclick="copyText('霸王茶姬 (所城里店)')" class="btn-action" style="margin-top: 8px;">차 전문점 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #DC2626; color: #FFF;">🍢</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">21:30 야시장</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">숙소 앞 난홍제 야시장 (南鸿街)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">숙소 바로 옆! 꼬치 구이, 군고구마, 과일통조림 등 야식 픽업</p>
+                                <button onclick="copyText('南鸿街')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 Content -->
+                <div id="day-2-content" class="day-content" style="display: none;">
+                    <div class="flow-line">
+                        <div class="flow-step">
+                            <div class="flow-icon">01</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">09:30 오전 관광</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">장유 와인 박물관 (张裕酒文化博物馆)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">130년 역사 지하 와인 저장고 탐방 & 와인 시음 체험</p>
+                                <button onclick="copyText('张裕酒文化博物馆')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🥟</div>
+                            <div class="card">
+                                <span class="badge badge-orange">12:00 점심 (강추 식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">봉래춘 (蓬莱春)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">이연복 셰프 극찬! 앵두 탕수육(櫻桃肉), 삼치 만두, 당일 원장 생맥주</p>
+                                <button onclick="openSpotModal('penglaichun')" class="btn-action" style="margin-top: 8px;">식당 상세보기</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #8B5CF6; color: #FFF;">☕</div>
+                            <div class="card">
+                                <span class="badge badge-purple">14:00 거리 & 카페</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">조양가 (朝阳街) & M Stand 카페</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">유럽풍 건물 거리 거닐기 + 테라스 카페 Coffee Break</p>
+                                <button onclick="copyText('朝阳街')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon">04</div>
+                            <div class="card">
+                                <span class="badge badge-blue">16:00 산책</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">옌타이산 공원 (烟台山)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">등대 전망대에서 보는 시원한 3면 바다 전경</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🍲</div>
+                            <div class="card">
+                                <span class="badge badge-orange">18:30 저녁 (식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">이씨 거다탕 완다점 (李氏疙瘩汤)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">개불 부추 볶음밥 & 손수제비 해물탕 조합 최고 맛집</p>
+                                <button onclick="copyText('李氏疙瘩汤 (万达店)')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #DC2626; color: #FFF;">🍢</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">20:30 야시장</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">지푸 야시장 (芝罘夜市)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">옌타이 대표 밤거리! 가리비 구이, 오징어 철판구이 쇼</p>
+                                <button onclick="copyText('芝罘夜市')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 3 Content -->
+                <div id="day-3-content" class="day-content" style="display: none;">
+                    <div class="flow-line">
+                        <div class="flow-step">
+                            <div class="flow-icon">01</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">09:30 힐링</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">양마도 (养马岛) 해안 드라이브</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">동양의 몰디브! 2인용 전동 스쿠터 대여해 에메랄드 바다 일주</p>
+                                <button onclick="openSpotModal('yangma')" class="btn-action" style="margin-top: 8px;">상세보기</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🐟</div>
+                            <div class="card">
+                                <span class="badge badge-orange">12:30 점심 (식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">양마도 해산물 요리 전문점</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">갓 잡은 싱싱한 바지락 볶음, 전복 찜, 바다 생선 구이</p>
+                                <button onclick="copyText('养马岛海鲜餐馆')" class="btn-action" style="margin-top: 8px;">검색어 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #8B5CF6; color: #FFF;">☕</div>
+                            <div class="card">
+                                <span class="badge badge-purple">14:30 오션뷰 카페</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">양마도 바다뷰 카페 (島屿咖啡)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">절벽 바다 전경 감상하며 시원한 아메리카노 한 잔</p>
+                                <button onclick="copyText('养马岛 咖啡')" class="btn-action" style="margin-top: 8px;">검색어 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #166534; color: #FFF;">🛒</div>
+                            <div class="card">
+                                <span class="badge badge-green">17:00 마트 쇼핑</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">가가열 마트 (家家悦 Supermarket)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">연태고량주, 해바라기씨, 과자, 차 등 귀국 선물 쇼핑</p>
+                                <button onclick="copyText('家家悦超市 (万达店)')" class="btn-action" style="margin-top: 8px;">주소 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🍢</div>
+                            <div class="card">
+                                <span class="badge badge-orange">19:00 저녁 (식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">현지 양꼬치 & 해산물 구이</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">난홍제/완다 인근 숯불 양꼬치와 시원한 맥주 한잔</p>
+                                <button onclick="copyText('烧烤 羊肉串')" class="btn-action" style="margin-top: 8px;">검색어 복사</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4 Content -->
+                <div id="day-4-content" class="day-content" style="display: none;">
+                    <div class="flow-line">
+                        <div class="flow-step">
+                            <div class="flow-icon">01</div>
+                            <div class="card">
+                                <span class="badge badge-blue">09:00 이동 & 호텔 체크아웃</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">체크아웃 후 펑라이(봉래) 이동</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">짐을 차량에 싣고 펑라이로 이동 (약 1시간 소요)</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon">02</div>
+                            <div class="card">
+                                <span class="badge badge-yellow">10:30 관광</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">펑라이거 (봉래각 蓬莱阁)</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">중국 4대 명누각 절벽 View. 공항 가는 동선에 최적!</p>
+                                <button onclick="openSpotModal('penglai')" class="btn-action" style="margin-top: 8px;">상세보기</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #EA580C; color: #FFF;">🍜</div>
+                            <div class="card">
+                                <span class="badge badge-orange">13:00 점심 (식당)</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">봉래 전통 '봉래소면 (蓬莱小面)'</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">해산물 진한 육수에 얇고 쫄깃한 수타 국수 명물</p>
+                                <button onclick="copyText('蓬莱小面')" class="btn-action" style="margin-top: 8px;">검색어 복사</button>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #8B5CF6; color: #FFF;">☕</div>
+                            <div class="card">
+                                <span class="badge badge-purple">14:30 카페 & 휴식</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">펑라이 해안 디저트 카페</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">공항 이동 전 여유로운 음료 및 휴식</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <div class="flow-icon" style="background-color: #111827; color: #FFF;">✈️</div>
+                            <div class="card" style="border-color: #FEF08A; background-color: #FEFCE8;">
+                                <span class="badge badge-green">16:30 공항도착 / 19:20 출발</span>
+                                <h4 style="font-size: 14px; font-weight: 800; margin-top: 4px;">옌타이 펑라이 공항 귀국 수속</h4>
+                                <p style="font-size: 11px; color: #6B7280; margin-top: 4px;">진에어 수속 후 19:20 출발 ➔ 21:45 인천 도착</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ROUTE FLOWCHART & ADDRESS BOOK -->
+            <section id="tab-map" class="tab-content" style="display: none;">
+                <div class="card" style="background-color: #111827; color: #FFF;">
+                    <h3 style="font-size: 14px; font-weight: 800; color: #FEE500; margin-bottom: 6px;">
+                        <i class="fa-solid fa-circle-check"></i> 동선 최적화 검증 완료
+                    </h3>
+                    <p style="font-size: 11px; color: #D1D5DB; line-height: 1.6;">
+                        Starway 호텔(완다 플라자) 중심! 1일차 시내 야경 ➔ 2일차 와인/미식/야시장 ➔ 3일차 양마도/마트 ➔ 4일차 봉래각/소면 후 19:20 귀국 비행기 탑승 동선 완벽 설계.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">📍 식당·카페·시장·관광지 중문 주소 (클릭 시 지도/상세)</h3>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11px;">
+                        
+                        <div onclick="openSpotModal('starway')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🏨 Starway 호텔 (완다)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">星程酒店 (烟台万达广场南鸿街店)</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('星程酒店(烟台万达广场南鸿街店)')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('penglaichun')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🥟 봉래춘 (이연복 추천)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">蓬莱春</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('蓬莱春')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('yishi')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🍲 이씨 거다탕 (완다점)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">李氏疙瘩汤 (万达店)</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('李氏疙瘩汤(万达店)')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('sanbei')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🍺 산베이 주옥 (소청리)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">山北酒屋 (所城里店)</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('山北酒屋(所城里店)')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('zhaoyang')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">☕ 조양가 카페 거리</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">朝阳街</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('朝阳街')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('zhifu')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🍢 지푸 야시장</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">芝罘夜市</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('芝罘夜市')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('jiajiayue')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🛒 가가열 대형마트</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">家家悦超市 (万达店)</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('家家悦超市(万达店)')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('penglai')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🏰 봉래각 (펑라이거)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">蓬莱阁景区</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('蓬莱阁景区')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                        <div onclick="openSpotModal('yangma')" style="display: flex; justify-content: space-between; align-items: center; background-color: #F9FAFB; padding: 10px 12px; border-radius: 12px; cursor: pointer; border: 1px solid #E5E7EB;">
+                            <div>
+                                <strong style="font-size: 12px; color: #111827;">🏝️ 양마도 (양마따오)</strong>
+                                <span style="display: block; color: #6B7280; margin-top: 2px;">养马岛</span>
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button onclick="event.stopPropagation(); copyText('养马岛')" class="btn-action">복사</button>
+                                <button class="btn-action btn-blue">지도/상세</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: CULTURE & TIPS -->
+            <section id="tab-culture" class="tab-content" style="display: none;">
+                <div class="card">
+                    <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px;">🗣️ 필수 서바이벌 중국어</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div onclick="copyText('你好')" style="background-color: #FEFCE8; padding: 10px; border-radius: 12px; cursor: pointer;">
+                            <span style="font-size: 10px; color: #6B7280; display: block;">안녕하세요</span>
+                            <strong style="font-size: 13px;">你好 (니하오)</strong>
+                        </div>
+                        <div onclick="copyText('谢谢')" style="background-color: #FEFCE8; padding: 10px; border-radius: 12px; cursor: pointer;">
+                            <span style="font-size: 10px; color: #6B7280; display: block;">감사합니다</span>
+                            <strong style="font-size: 13px;">谢谢 (셰셰)</strong>
+                        </div>
+                        <div onclick="copyText('打包')" style="background-color: #FEFCE8; padding: 10px; border-radius: 12px; cursor: pointer;">
+                            <span style="font-size: 10px; color: #6B7280; display: block;">포장해주세요</span>
+                            <strong style="font-size: 13px;">打包 (다빠오)</strong>
+                        </div>
+                        <div onclick="copyText('买单')" style="background-color: #FEFCE8; padding: 10px; border-radius: 12px; cursor: pointer;">
+                            <span style="font-size: 10px; color: #6B7280; display: block;">계산할게요</span>
+                            <strong style="font-size: 13px;">买单 (마이딴)</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn active">
+                <i class="fa-solid fa-house"></i>
+                <span>홈</span>
+            </button>
+            <button onclick="switchTab('prep')" id="nav-prep" class="nav-btn">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>준비물</span>
+            </button>
+            <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>일정표</span>
+            </button>
+            <button onclick="switchTab('map')" id="nav-map" class="nav-btn">
+                <i class="fa-solid fa-sitemap"></i>
+                <span>순서/주소</span>
+            </button>
+            <button onclick="switchTab('culture')" id="nav-culture" class="nav-btn">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>문화/팁</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Modal Popup for Details -->
+    <div id="spot-modal" style="position: fixed; inset: 0; background-color: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: flex-end; justify-content: center;">
+        <div style="background-color: #FFF; width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 20px; box-shadow: 0 -10px 25px rgba(0,0,0,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB; padding-bottom: 10px;">
+                <div>
+                    <span id="modal-category" class="badge badge-yellow">관광 명소</span>
+                    <h3 id="modal-title" style="font-size: 16px; font-weight: 800; margin-top: 2px;">장소 이름</h3>
+                    <p id="modal-cn" style="font-size: 11px; color: #6B7280;">중문 명칭</p>
+                </div>
+                <button onclick="closeModal()" style="width: 32px; height: 32px; border-radius: 50%; background-color: #F3F4F6; border: none; font-weight: 800; cursor: pointer;">✕</button>
+            </div>
+            <div style="padding: 14px 0; font-size: 12px; color: #374151;">
+                <p style="margin-bottom: 6px;"><strong>위치/주소:</strong> <span id="modal-address">주소</span></p>
+                <p><strong>특징/팁:</strong> <span id="modal-tip">설명</span></p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <button id="modal-copy-btn" onclick="" class="btn-action" style="background-color: #111827; color: #FFF; padding: 12px;">중문 복사</button>
+                <a id="modal-map-link" href="#" target="_blank" class="btn-action" style="text-align: center; text-decoration: none; padding: 12px;">고덕지도 열기</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const spotData = {
+            starway: {
+                title: 'Starway 호텔 (완다 플라자 난홍 스트리트)',
+                cn: '星程酒店 (烟台万达广场南鸿街店)',
+                category: '3박 확정 숙소',
+                address: '烟台市芝罘区南鸿街 (万达广场 旁)',
+                tip: '시내 중심 완다 플라자 난홍 스트리트 위치! 식당, 쇼핑, 소청리 야경 이동 최적의 위치입니다.',
+                mapUrl: 'https://ditu.amap.com/search?query=%E6%98%9F%E7%A0%B0%E9%85%92%E5%BA%97(%E7%83%9F%E5%8F%B0%E4%B8%87%E8%BE%BE%E5%B9%BF%E5%9C%BA%E5%8D%97%E9%B8%BF%E8%A1%97%E5%BA%97)'
+            },
+            penglaichun: {
+                title: '봉래춘 (펑라이춘)',
+                cn: '蓬莱春',
+                category: '이연복 셰프 추천 맛집',
+                address: '烟台市芝罘区胜利路195号',
+                tip: '앵두 탕수육(櫻桃肉), 마파두부, 삼치 만두, 당일 제조 원장 생맥주(原浆啤酒) 필수 주문!',
+                mapUrl: 'https://ditu.amap.com/search?query=%E8%93%AC%E8%8E%B1%E6%98%A5'
+            },
+            yishi: {
+                title: '이씨 거다탕 (완다점)',
+                cn: '李氏疙瘩汤 (万达店)',
+                category: '해산물 & 대표 한상',
+                address: '烟台市芝罘区建昌街 (万达广场 附近)',
+                tip: '개불 부추 볶음밥(韭菜炒海肠)과 시원한 해물 수제비탕(海鲜疙瘩汤)의 환상 조합 맛집입니다.',
+                mapUrl: 'https://ditu.amap.com/search?query=%E6%9D%8E%E6%B0%8F%E7%96%99%E7%98%A9%E6%B1%A4(%E4%B8%87%E8%BE%BE%E5%BA%97)'
+            },
+            sanbei: {
+                title: '산베이 주옥 (소청리점)',
+                cn: '山北酒屋 (所城里店)',
+                category: '레트로 분위기 주점',
+                address: '烟台市芝罘区所城里大街',
+                tip: '은은한 홍등과 한옥 골목 감성! 연태고량주+맥주(고맥) 조합과 안주를 즐기기 좋습니다.',
+                mapUrl: 'https://ditu.amap.com/search?query=%E5%B1%B1%E5%8C%97%E9%85%92%E5%B1%8B(%E6%89%80%E5%9F%8E%E9%87%8C%E5%BA%97)'
+            },
+            zhaoyang: {
+                title: '조양가 (차오양제 카페 거리)',
+                cn: '朝阳街',
+                category: '근대 유럽풍 감성 거리',
+                address: '烟台市芝罘区朝阳街',
+                tip: '유럽풍 근대 건축물 거리. M Stand 카페와 패왕차지(霸王茶姬) 밀크티 추천!',
+                mapUrl: 'https://ditu.amap.com/search?query=%E6%9C%9D%E9%98%B3%E8%A1%97'
+            },
+            zhifu: {
+                title: '지푸 야시장 (치푸 야시장)',
+                cn: '芝罘夜市',
+                category: '옌타이 최대 야시장',
+                address: '烟台市芝罘区向阳街与大兴街交叉口',
+                tip: '옌타이 최고 인기의 야시장! 철판 오징어 구이, 가리비 구이, 과일 탕후루 등을 맛보세요.',
+                mapUrl: 'https://ditu.amap.com/search?query=%E8%8A%9D%E7%BD%9F%E5%A4%9C%E5%B8%82'
+            },
+            jiajiayue: {
+                title: '가가열 대형마트 (완다점)',
+                cn: '家家悦超市 (万达广场店)',
+                category: '대형 쇼핑 마트',
+                address: '烟台市芝罘区胜利路158号万达广场B1层',
+                tip: '연태고량주, 왕왕 과자, 해바라기씨, 각종 기념품을 가장 저렴하게 살 수 있는 대형마트.',
+                mapUrl: 'https://ditu.amap.com/search?query=%E5%AE%B6%E5%AE%B6%E2%BD%A2%E8%B6%85%E5%B8%82(%E4%B8%87%E8%BE%BE%E5%BA%97)'
+            },
+            yangma: {
+                title: '양마도 (양마따오)',
+                cn: '养马岛',
+                category: '동양의 몰디브',
+                address: '烟台市牟平区养马岛',
+                tip: '2인용 전동 스쿠터(오토바이)를 대여하여 에메랄드빛 해안 도로를 일주해보세요!',
+                mapUrl: 'https://ditu.amap.com/search?query=%E5%85%BB%E9%A9%AC%E5%B2%9B'
+            },
+            penglai: {
+                title: '펑라이거 (봉래각)',
+                cn: '蓬莱阁景区',
+                category: '중국 4대 명누각',
+                address: '烟台市蓬莱区北滨海路',
+                tip: '절벽 위에 위치한 신선 전설의 누각. 마지막 날 공항 이동 동선상 필수 방문 명소!',
+                mapUrl: 'https://ditu.amap.com/search?query=%E8%93%AC%E8%8E%B1%E9%98%81'
+            }
+        };
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+            const targetTab = document.getElementById(`tab-${tabName}`);
+            if (targetTab) targetTab.style.display = 'block';
+
+            const activeNav = document.getElementById(`nav-${tabName}`);
+            if (activeNav) activeNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterDay(dayNum) {
+            document.querySelectorAll('.day-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('[id^="btn-day-"]').forEach(btn => {
+                btn.style.backgroundColor = '#FFF';
+                btn.style.color = '#374151';
+            });
+
+            document.getElementById(`day-${dayNum}-content`).style.display = 'block';
+            const btn = document.getElementById(`btn-day-${dayNum}`);
+            if (btn) {
+                btn.style.backgroundColor = '#000';
+                btn.style.color = '#FEE500';
+            }
+        }
+
+        function openSpotModal(spotKey) {
+            const spot = spotData[spotKey];
+            if (!spot) return;
+
+            document.getElementById('modal-title').innerText = spot.title;
+            document.getElementById('modal-cn').innerText = spot.cn;
+            document.getElementById('modal-category').innerText = spot.category;
+            document.getElementById('modal-address').innerText = spot.address;
+            document.getElementById('modal-tip').innerText = spot.tip;
+
+            document.getElementById('modal-copy-btn').setAttribute('onclick', `copyText('${spot.cn}')`);
+            document.getElementById('modal-map-link').setAttribute('href', spot.mapUrl);
+
+            document.getElementById('spot-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('spot-modal').style.display = 'none';
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const messageEl = document.getElementById('toast-message');
+            if (!container || !messageEl) return;
+
+            messageEl.innerText = msg;
+            container.classList.add('show');
+
+            setTimeout(() => {
+                container.classList.remove('show');
+            }, 2200);
+        }
+
+        function copyText(text) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`주소 복사 완료: "${text}"`);
+        }
+
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '옌타이 3박 4일 스마트 가이드북',
+                    text: '진에어 옌타이 3박 4일 여행 가이드북',
+                    url: window.location.href,
+                }).catch(() => {});
+            } else {
+                copyText(window.location.href);
+            }
+        }
+    </script>
+</body>
+</html>
